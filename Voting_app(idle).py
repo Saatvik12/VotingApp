@@ -6,14 +6,14 @@ from tkinter.font import Font
 import winsound
 
 
-# ------------------- Configuration -------------------
+# This is wear you can add the candidate names and the password to access the results
 SPL_CANDIDATES = ["Select", "Candidate 1", "Candidate 2", "Candidate 3"]
 ASPL_CANDIDATES = ["Select", "Candidate 1", "Candidate 2", "Candidate 3"]
 RESULTS_PASSWORD = "12341815"
 CSV_FILE = "votes.csv"
 # -----------------------------------------------------
 
-# Create CSV file if not exists
+# Create CSV file if not exists to record the votes
 if not os.path.exists(CSV_FILE):
     with open(CSV_FILE, mode='w', newline='') as file:
         writer = csv.writer(file)
@@ -50,6 +50,7 @@ def submit_vote():
     aspl_choice.set("Select")
     submit_btn.config(state="normal")
 
+#asking for password when viewing results
 def view_results():
     password = simpledialog.askstring("Admin Login", "Enter organiser password:", show='*')
     if password != RESULTS_PASSWORD:
@@ -94,7 +95,7 @@ def reset_votes():
         messagebox.showinfo("Reset", "All votes have been deleted.")
 
 # ---------- Layout ----------
-header = ttk.Label(root, text="Budding Minds School Election", font=("Segoe UI", 40, "bold"))
+header = ttk.Label(root, text="Election", font=("Segoe UI", 40, "bold"))
 header.pack(pady=20)
 
 frame = ttk.Frame(root, padding=20)
@@ -128,3 +129,4 @@ reset_btn.grid(row=0, column=1, padx=10)
 
 # ---------- Start App ----------
 root.mainloop()
+
